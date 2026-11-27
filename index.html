@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Learning: Procedure Text (Grade X)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        h1, h2, h3, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .tab-active {
+            border-bottom: 3px solid #2563eb;
+            color: #1d4ed8;
+            font-weight: 600;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-blue-200 selection:text-blue-900">
+
+    <!-- Top Navigation / Header -->
+    <header class="bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/20 p-2.5 rounded-xl backdrop-blur-sm">
+                    <i class="fa-solid fa-book-open-reader text-2xl text-yellow-300"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-200 block">Bahasa Inggris • Kelas X SMA</span>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Mastering Procedure Text</h1>
+                </div>
+            </div>
+            <div class="flex items-center gap-3 bg-white/10 px-4 py-2 rounded-full text-sm backdrop-blur-sm border border-white/20">
+                <i class="fa-solid fa-star text-yellow-300"></i>
+                <span>Skor Belajar: <strong id="globalScore" class="text-yellow-300 font-bold text-base">0</strong> Poin</span>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="bg-white text-slate-600 border-b border-slate-200 shadow-sm overflow-x-auto">
+            <div class="max-w-6xl mx-auto px-4 flex space-x-2 sm:space-x-6 whitespace-nowrap">
+                <button onclick="switchTab('objectives')" id="tab-objectives" class="tab-btn tab-active py-3.5 px-3 text-sm sm:text-base flex items-center gap-2 transition hover:text-blue-600">
+                    <i class="fa-solid fa-bullseye"></i> Tujuan & Konsep
+                </button>
+                <button onclick="switchTab('reading')" id="tab-reading" class="tab-btn py-3.5 px-3 text-sm sm:text-base flex items-center gap-2 transition hover:text-blue-600">
+                    <i class="fa-solid fa-magnifying-glass"></i> 1. Tersurat & Tersirat
+                </button>
+                <button onclick="switchTab('grammar')" id="tab-grammar" class="tab-btn py-3.5 px-3 text-sm sm:text-base flex items-center gap-2 transition hover:text-blue-600">
+                    <i class="fa-solid fa-bolt"></i> 2. Imperative Sentences
+                </button>
+                <button onclick="switchTab('workshop')" id="tab-workshop" class="tab-btn py-3.5 px-3 text-sm sm:text-base flex items-center gap-2 transition hover:text-blue-600">
+                    <i class="fa-solid fa-pen-nib"></i> 3. Praktik Menulis
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Custom Notification Banner (Replaces alert) -->
+        <div id="toastBox" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 transition-all">
+            <i id="toastIcon" class="fa-solid fa-circle-info text-blue-400 text-lg"></i>
+            <p id="toastMessage" class="text-sm font-medium"></p>
+        </div>
+
+        <!-- ==================== TAB 1: TUJUAN & KONSEP ==================== -->
+        <section id="section-objectives" class="tab-content fade-in space-y-6">
+            <!-- Learning Objectives Card -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wide mb-4">
+                    <i class="fa-solid fa-graduation-cap"></i> Capaian & Tujuan Pembelajaran
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900 mb-4">Apa yang Akan Kita Pelajari Hari Ini?</h2>
+                <p class="text-slate-600 mb-6 leading-relaxed">
+                    Selamat datang di modul interaktif <strong>Procedure Text</strong>! Melalui bahan ajar ini, siswa diharapkan mampu mencapai dua kompetensi utama berikut:
+                </p>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200 rounded-xl p-5 flex gap-4 items-start">
+                        <div class="bg-emerald-600 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shrink-0 shadow-sm">1</div>
+                        <div>
+                            <h3 class="font-bold text-emerald-950 text-lg mb-1">Informasi Tersurat & Tersirat</h3>
+                            <p class="text-sm text-emerald-800 leading-relaxed">Mampu mengidentifikasi informasi eksplisit (tersurat) maupun menyimpulkan makna implisit (tersirat) dari sebuah teks deskripsi/prosedur.</p>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-xl p-5 flex gap-4 items-start">
+                        <div class="bg-amber-600 text-white w-10 h-10 rounded-lg flex items-center justify-center font-bold shrink-0 shadow-sm">2</div>
+                        <div>
+                            <h3 class="font-bold text-amber-950 text-lg mb-1">Kalimat Perintah (Imperatives)</h3>
+                            <p class="text-sm text-amber-800 leading-relaxed">Mampu menggunakan kalimat perintah (<em>imperative sentences</em>) dengan struktur kata kerja yang tepat untuk menyusun teks prosedur sederhana.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Concept Explorer -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <h3 class="text-xl font-bold text-slate-900 mb-2">Bedah Anatomi Procedure Text</h3>
+                <p class="text-slate-600 text-sm mb-6">Klik setiap bagian struktur teks di bawah ini untuk melihat penjelasan dan contohnya.</p>
+
+                <div class="grid md:grid-cols-3 gap-4 mb-6">
+                    <button onclick="showAnatomy('goal')" id="btn-goal" class="anatomy-btn text-left p-4 rounded-xl border-2 border-blue-600 bg-blue-50 transition">
+                        <span class="text-xs font-bold uppercase text-blue-600">Struktur 1</span>
+                        <h4 class="font-bold text-lg text-slate-900">Goal / Aim (Tujuan)</h4>
+                        <p class="text-xs text-slate-600 mt-1">Klik untuk detail &rarr;</p>
+                    </button>
+                    <button onclick="showAnatomy('materials')" id="btn-materials" class="anatomy-btn text-left p-4 rounded-xl border-2 border-slate-200 hover:border-blue-400 transition">
+                        <span class="text-xs font-bold uppercase text-slate-500">Struktur 2</span>
+                        <h4 class="font-bold text-lg text-slate-900">Materials / Tools</h4>
+                        <p class="text-xs text-slate-600 mt-1">Klik untuk detail &rarr;</p>
+                    </button>
+                    <button onclick="showAnatomy('steps')" id="btn-steps" class="anatomy-btn text-left p-4 rounded-xl border-2 border-slate-200 hover:border-blue-400 transition">
+                        <span class="text-xs font-bold uppercase text-slate-500">Struktur 3</span>
+                        <h4 class="font-bold text-lg text-slate-900">Steps (Langkah-langkah)</h4>
+                        <p class="text-xs text-slate-600 mt-1">Klik untuk detail &rarr;</p>
+                    </button>
+                </div>
+
+                <!-- Anatomy Detail Box -->
+                <div id="anatomy-detail" class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+                    <h4 class="font-bold text-blue-700 text-lg mb-2" id="anatomy-title">1. Goal / Aim (Tujuan)</h4>
+                    <p class="text-slate-700 mb-3" id="anatomy-desc">Menjelaskan tujuan atau hasil akhir yang ingin dicapai dari teks prosedur tersebut. Biasanya terletak pada judul teks.</p>
+                    <div class="bg-white p-3.5 rounded-lg border border-slate-200 text-sm">
+                        <span class="font-semibold text-slate-500 block mb-1">Contoh:</span>
+                        <p class="font-medium text-slate-800 italic" id="anatomy-example">"How to Make Healthy Infused Water" atau "How to Operate a Digital Camera"</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                    <button onclick="switchTab('reading')" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl shadow-sm transition flex items-center gap-2">
+                        Lanjut ke Materi 1 <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: INFORMASI TERSURAT & TERSIRAT ==================== -->
+        <section id="section-reading" class="tab-content hidden fade-in space-y-6">
+            <!-- Theory Mini-Guide -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-slate-900 mb-3">Memahami Informasi Tersurat vs. Tersirat</h2>
+                <p class="text-slate-600 text-sm mb-5">Sebelum membaca teks, pahami perbedaan cara menemukan dua jenis informasi ini:</p>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-sky-50 border border-sky-200">
+                        <div class="flex items-center gap-2 font-bold text-sky-900 mb-1.5">
+                            <i class="fa-solid fa-eye text-sky-600"></i> Informasi Tersurat (Explicit)
+                        </div>
+                        <p class="text-sm text-sky-800">Informasi yang tertulis secara <strong>jelas dan langsung</strong> di dalam teks. Kamu bisa langsung menunjuk kalimatnya di bacaan (misalnya: bahan, takaran, urutan waktu).</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-purple-50 border border-purple-200">
+                        <div class="flex items-center gap-2 font-bold text-purple-900 mb-1.5">
+                            <i class="fa-solid fa-brain text-purple-600"></i> Informasi Tersirat (Implicit)
+                        </div>
+                        <p class="text-sm text-purple-800">Informasi yang <strong>tidak tertulis langsung</strong>, melainkan harus disimpulkan dari petunjuk atau konteks teks (misalnya: tujuan penulis, sasaran pembaca, akibat jika langkah dilewati).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reading Text & Interactive Quiz -->
+            <div class="grid lg:grid-cols-12 gap-6">
+                <!-- Left Column: Reading Passage -->
+                <div class="lg:col-span-6 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 h-fit">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">Reading Passage</span>
+                        <span class="text-xs text-slate-400"><i class="fa-regular fa-clock"></i> 3 Menit Baca</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">How to Reduce Eye Strain While Studying Online</h3>
+                    <img src="https://placehold.co/600x260/e0f2fe/0369a1?text=Healthy+Digital+Habits+for+Students" alt="Ilustrasi Belajar Online" class="w-full h-44 object-cover rounded-xl mb-4 border border-slate-100" onerror="this.src='https://placehold.co/600x260/e2e8f0/475569?text=Procedure+Text+Illustration'">
+                    
+                    <div class="space-y-3 text-slate-700 text-sm sm:text-base leading-relaxed">
+                        <p>
+                            Spending hours staring at a laptop or smartphone screen can cause dry eyes, headaches, and blurred vision. Follow these simple steps to protect your eyes during online classes:
+                        </p>
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                            <strong class="text-slate-900 block mb-1">What You Need:</strong>
+                            <ul class="list-disc list-inside text-sm space-y-1">
+                                <li>A digital device (laptop, tablet, or phone)</li>
+                                <li>A timer or reminder app</li>
+                                <li>Proper room lighting</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <strong class="text-slate-900 block mb-1.5">Steps:</strong>
+                            <ol class="list-decimal list-inside space-y-2 text-sm sm:text-base">
+                                <li id="clue-1" class="p-1 rounded transition-colors"><strong>Adjust</strong> your screen brightness so it matches the lighting in your room. Avoid studying in total darkness.</li>
+                                <li id="clue-2" class="p-1 rounded transition-colors"><strong>Position</strong> your screen about an arm's length (50–60 cm) away from your face, slightly below eye level.</li>
+                                <li id="clue-3" class="p-1 rounded transition-colors"><strong>Apply</strong> the 20-20-20 rule: every 20 minutes, look at an object 20 feet away for at least 20 seconds.</li>
+                                <li id="clue-4" class="p-1 rounded transition-colors"><strong>Blink</strong> frequently to keep your eyes naturally moist and prevent irritation.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Comprehension Questions -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                        <h3 class="text-lg font-bold text-slate-900 mb-1">Uji Pemahaman Teks</h3>
+                        <p class="text-xs text-slate-500 mb-4">Pilih jawaban yang paling tepat untuk mendapatkan poin dan penjelasan bukti teks!</p>
+
+                        <div id="quiz-container" class="space-y-6">
+                            <!-- Questions injected by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: KALIMAT PERINTAH (IMPERATIVE SENTENCES) ==================== -->
+        <section id="section-grammar" class="tab-content hidden fade-in space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-3 py-1 rounded-full">Language Feature</span>
+                <h2 class="text-2xl font-bold text-slate-900 mt-2 mb-3">Kalimat Perintah (Imperative Sentences)</h2>
+                <p class="text-slate-600 leading-relaxed mb-6">
+                    Dalam <em>Procedure Text</em>, langkah-langkah selalu diawali dengan <strong>Imperative Sentence</strong> (kalimat perintah/instruksi). Ciri utamanya adalah kalimat dimulai langsung dengan <strong>Kata Kerja Dasar (Verb 1 / Bare Infinitive)</strong> tanpa subjek (<em>You</em>).
+                </p>
+
+                <!-- Formula Box -->
+                <div class="grid md:grid-cols-2 gap-4 mb-8">
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-5">
+                        <h3 class="font-bold text-emerald-900 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-emerald-600"></i> Positive Imperative (Perintah)
+                        </h3>
+                        <div class="bg-white px-4 py-2.5 rounded-lg border border-emerald-200 font-mono text-sm text-emerald-800 font-bold mb-3">
+                            Verb 1 (Base Form) + Object / Adverb
+                        </div>
+                        <ul class="text-sm text-emerald-900 space-y-1.5">
+                            <li>• <strong>Pour</strong> the hot water into the cup.</li>
+                            <li>• <strong>Press</strong> the power button for 3 seconds.</li>
+                            <li>• <strong>Slice</strong> the onion thinly.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-rose-50 border border-rose-200 rounded-xl p-5">
+                        <h3 class="font-bold text-rose-900 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-xmark text-rose-600"></i> Negative Imperative (Larangan)
+                        </h3>
+                        <div class="bg-white px-4 py-2.5 rounded-lg border border-rose-200 font-mono text-sm text-rose-800 font-bold mb-3">
+                            Do not (Don't) + Verb 1 + Object
+                        </div>
+                        <ul class="text-sm text-rose-900 space-y-1.5">
+                            <li>• <strong>Don't touch</strong> the screen with wet hands.</li>
+                            <li>• <strong>Do not add</strong> too much salt.</li>
+                            <li>• <strong>Don't forget</strong> to unplug the cable.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Interactive Activity: Verb Detective & Sentence Fixer -->
+                <div class="border-t border-slate-200 pt-6">
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Latihan Interaktif: Perbaiki Kalimat Perintah!</h3>
+                    <p class="text-sm text-slate-600 mb-5">Banyak siswa masih keliru menggunakan <em>Verb-ing</em> atau <em>to-infinitive</em> dalam langkah prosedur. Pilih bentuk kalimat perintah yang paling benar secara tata bahasa!</p>
+
+                    <div id="grammar-exercises" class="space-y-4">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: PRAKTIK MENULIS PROCEDURE TEXT ==================== -->
+        <section id="section-workshop" class="tab-content hidden fade-in space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">Guided Writing Studio</span>
+                        <h2 class="text-2xl font-bold text-slate-900 mt-2">Susun Teks Prosedur Sederhanamu</h2>
+                    </div>
+                    <button onclick="fillSampleTemplate()" class="text-xs sm:text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-2 rounded-lg transition self-start">
+                        <i class="fa-solid fa-wand-magic-sparkles text-indigo-600 mr-1"></i> Isi Contoh Otomatis
+                    </button>
+                </div>
+                <p class="text-slate-600 text-sm mb-6">
+                    Gunakan template di bawah ini untuk membuat <em>Procedure Text</em> sederhana (misalnya cara membuat makanan/minuman favorit atau cara menggunakan aplikasi). Pastikan setiap langkah diawali dengan <strong>Action Verb (Verb 1)</strong>!
+                </p>
+
+                <div class="grid lg:grid-cols-12 gap-6">
+                    <!-- Input Form -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1">1. Student Name & Class (Nama & Kelas)</label>
+                            <input type="text" id="studentName" placeholder="Contoh: Rina Amelia - X MIPA 2" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1">2. Goal / Title (Judul Tujuan)</label>
+                            <input type="text" id="procGoal" placeholder="Contoh: How to Make Iced Lemon Tea" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-1">3. Materials / Ingredients (Bahan & Alat)</label>
+                            <textarea id="procMaterials" rows="3" placeholder="Tuliskan bahan atau alat yang dibutuhkan (pisahkan dengan baris baru)..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"></textarea>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <label class="block text-sm font-bold text-slate-700">4. Steps (Langkah-langkah dengan Kalimat Perintah)</label>
+                                <span class="text-xs text-blue-600 font-medium">Awali tiap baris dengan Verb 1!</span>
+                            </div>
+                            <!-- Quick Verb Helper Chips -->
+                            <div class="flex flex-wrap gap-1.5 mb-2">
+                                <span class="text-xs text-slate-400 self-center mr-1">Ide Kata Kerja:</span>
+                                <button type="button" onclick="insertVerb('Prepare ')" class="text-xs bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-1 rounded-md font-medium transition">+ Prepare</button>
+                                <button type="button" onclick="insertVerb('Boil ')" class="text-xs bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-1 rounded-md font-medium transition">+ Boil</button>
+                                <button type="button" onclick="insertVerb('Pour ')" class="text-xs bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-1 rounded-md font-medium transition">+ Pour</button>
+                                <button type="button" onclick="insertVerb('Mix ')" class="text-xs bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-1 rounded-md font-medium transition">+ Mix</button>
+                                <button type="button" onclick="insertVerb('Add ')" class="text-xs bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-1 rounded-md font-medium transition">+ Add</button>
+                                <button type="button" onclick="insertVerb('Stir ')" class="text-xs bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-1 rounded-md font-medium transition">+ Stir</button>
+                                <button type="button" onclick="insertVerb('Serve ')" class="text-xs bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-1 rounded-md font-medium transition">+ Serve</button>
+                            </div>
+                            <textarea id="procSteps" rows="5" placeholder="Baris 1: Boil a cup of water.&#10;Baris 2: Put a tea bag into the glass.&#10;Baris 3: Pour the hot water..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"></textarea>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="analyzeAndPreview()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2 text-sm">
+                                <i class="fa-solid fa-check-double"></i> Cek Kalimat Perintah & Pratinjau
+                            </button>
+                            <button onclick="copyProcedureText()" class="bg-slate-800 hover:bg-slate-900 text-white font-semibold px-5 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2 text-sm">
+                                <i class="fa-regular fa-copy"></i> Salin Hasil Teks
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Live Preview & Imperative Checker Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl p-6 h-full flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Live Preview & Auto-Check</span>
+                                    <span id="imperativeBadge" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">Siap Dikumpulkan</span>
+                                </div>
+                                <div id="previewCard" class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 space-y-3">
+                                    <p class="text-xs text-slate-400 italic" id="prevStudent">Penulis: -</p>
+                                    <h4 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-2" id="prevGoal">Judul Procedure Text Akan Muncul di Sini</h4>
+                                    <div>
+                                        <span class="text-xs font-bold uppercase text-blue-600">Materials:</span>
+                                        <ul id="prevMaterials" class="list-disc list-inside text-sm text-slate-600 mt-1">
+                                            <li class="italic text-slate-400">Belum ada bahan diisi...</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <span class="text-xs font-bold uppercase text-blue-600">Steps:</span>
+                                        <ol id="prevSteps" class="list-decimal list-inside text-sm text-slate-700 mt-1 space-y-1.5">
+                                            <li class="italic text-slate-400">Belum ada langkah diisi...</li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Feedback Box -->
+                            <div id="writingFeedback" class="mt-4 p-4 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900">
+                                <strong><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> Tips Menulis:</strong>
+                                Klik tombol <em>"Cek Kalimat Perintah & Pratinjau"</em> setelah mengisi form untuk mengecek apakah langkah-langkahmu sudah menggunakan kata kerja perintah dengan baik.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-400 border-t border-slate-200 mt-8">
+        Bahan Ajar Interaktif Bahasa Inggris Kelas X SMA • Kurikulum Merdeka • Procedure Text Module
+    </footer>
+
+    <!-- Interactive Application Logic -->
+    <script>
+        // --- State Management ---
+        let totalScore = 0;
+        const answeredQuestions = new Set();
+
+        function addScore(points) {
+            totalScore += points;
+            document.getElementById('globalScore').textContent = totalScore;
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toastBox');
+            const toastMsg = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastMsg.textContent = message;
+            if (type === 'success') {
+                toastIcon.className = 'fa-solid fa-circle-check text-emerald-400 text-lg';
+            } else if (type === 'warning') {
+                toastIcon.className = 'fa-solid fa-triangle-exclamation text-amber-400 text-lg';
+            } else {
+                toastIcon.className = 'fa-solid fa-circle-info text-blue-400 text-lg';
+            }
+
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        // --- Tab Switching ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('tab-active'));
+
+            document.getElementById(`section-${tabId}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabId}`).classList.add('tab-active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- Anatomy Explorer Data ---
+        const anatomyData = {
+            goal: {
+                title: "1. Goal / Aim (Tujuan)",
+                desc: "Menjelaskan tujuan atau hasil akhir yang ingin dicapai dari teks prosedur tersebut. Biasanya terletak pada bagian judul teks.",
+                example: '"How to Make Healthy Infused Water" atau "How to Operate a Digital Camera"'
+            },
+            materials: {
+                title: "2. Materials / Ingredients / Tools (Bahan & Alat)",
+                desc: "Memuat daftar bahan atau peralatan yang diperlukan sebelum melakukan langkah-langkah. Pada beberapa teks prosedur (seperti tips), bagian ini bersifat opsional.",
+                example: '"Ingredients: 1 lemon, 500 ml water, 5 mint leaves. Tools: A bottle and a knife."'
+            },
+            steps: {
+                title: "3. Steps / Methods (Langkah-langkah)",
+                desc: "Urutan instruksi dari awal hingga akhir yang harus dilakukan secara sistematis. Menggunakan kalimat perintah (Imperative Sentences) dan kata penghubung urutan (First, Next, Then, Finally).",
+                example: '"First, wash the lemon thoroughly. Next, slice it into thin rounds..."'
+            }
+        };
+
+        function showAnatomy(part) {
+            document.querySelectorAll('.anatomy-btn').forEach(btn => {
+                btn.classList.remove('border-blue-600', 'bg-blue-50');
+                btn.classList.add('border-slate-200');
+            });
+            const activeBtn = document.getElementById(`btn-${part}`);
+            activeBtn.classList.remove('border-slate-200');
+            activeBtn.classList.add('border-blue-600', 'bg-blue-50');
+
+            document.getElementById('anatomy-title').textContent = anatomyData[part].title;
+            document.getElementById('anatomy-desc').textContent = anatomyData[part].desc;
+            document.getElementById('anatomy-example').textContent = anatomyData[part].example;
+        }
+
+        // --- Quiz Data: Explicit (Tersurat) & Implicit (Tersirat) ---
+        const readingQuestions = [
+            {
+                id: "q1",
+                type: "Informasi Tersurat (Explicit)",
+                badgeColor: "bg-sky-100 text-sky-800",
+                question: "How far should you position your screen from your face according to the text?",
+                options: [
+                    "20 feet away from your eyes",
+                    "About 50–60 cm away, slightly below eye level",
+                    "As close as possible in a dark room",
+                    "At least 1 meter above eye level"
+                ],
+                correctIndex: 1,
+                clueId: "clue-2",
+                explanation: "Tepat! Informasi ini tertulis jelas (tersurat) pada Langkah ke-2: 'about an arm's length (50–60 cm) away from your face, slightly below eye level.'"
+            },
+            {
+                id: "q2",
+                type: "Informasi Tersurat (Explicit)",
+                badgeColor: "bg-sky-100 text-sky-800",
+                question: "What should you do every 20 minutes based on the 20-20-20 rule?",
+                options: [
+                    "Turn off the laptop for 20 minutes",
+                    "Wash your face with cold water for 20 seconds",
+                    "Look at something 20 feet away for at least 20 seconds",
+                    "Blink 20 times rapidly"
+                ],
+                correctIndex: 2,
+                clueId: "clue-3",
+                explanation: "Benar! Pada Langkah ke-3 disebutkan secara eksplisit: 'every 20 minutes, look at an object 20 feet away for at least 20 seconds.'"
+            },
+            {
+                id: "q3",
+                type: "Informasi Tersirat (Implicit)",
+                badgeColor: "bg-purple-100 text-purple-800",
+                question: "Who is the main target audience of this procedure text?",
+                options: [
+                    "Eye doctors and hospital nurses",
+                    "Students or people who frequently study/work using digital screens",
+                    "Technicians who repair broken smartphones",
+                    "Athletes training outdoors"
+                ],
+                correctIndex: 1,
+                clueId: "clue-1",
+                explanation: "Analisis hebat! Meskipun tidak ditulis 'This text is for...', dari judul 'While Studying Online' dan kalimat 'during online classes' dapat disimpulkan sasaran utamanya adalah pelajar/pengguna gawai."
+            },
+            {
+                id: "q4",
+                type: "Informasi Tersirat (Implicit)",
+                badgeColor: "bg-purple-100 text-purple-800",
+                question: "What can we infer if someone studies on a bright laptop screen in a completely dark room?",
+                options: [
+                    "Their battery will last much longer",
+                    "They will understand the lesson faster",
+                    "Their eyes will get strained and tired more easily",
+                    "The 20-20-20 rule will no longer be needed"
+                ],
+                correctIndex: 2,
+                clueId: "clue-1",
+                explanation: "Tepat sekali! Teks menyarankan menyamakan kecerahan layar dengan cahaya ruangan dan melarang belajar dalam gelap total ('Avoid studying in total darkness') agar mata tidak tegang/lelah."
+            }
+        ];
+
+        function renderReadingQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = readingQuestions.map((q, idx) => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70" id="card-${q.id}">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${q.badgeColor}">${q.type}</span>
+                        <span class="text-xs font-semibold text-slate-400">Soal ${idx + 1}/4</span>
+                    </div>
+                    <p class="font-semibold text-slate-800 text-sm sm:text-base mb-3">${q.question}</p>
+                    <div class="space-y-2">
+                        ${q.options.map((opt, optIdx) => `
+                            <button onclick="checkReadingAnswer('${q.id}', ${optIdx})" 
+                                id="btn-${q.id}-${optIdx}"
+                                class="w-full text-left text-sm p-3 rounded-lg border border-slate-200 bg-white hover:bg-blue-50 hover:border-blue-300 transition flex items-center gap-2.5">
+                                <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65 + optIdx)}</span>
+                                <span>${opt}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="fb-${q.id}" class="hidden mt-3 p-3 rounded-lg text-xs leading-relaxed"></div>
+                </div>
+            `).join('');
+        }
+
+        function checkReadingAnswer(qId, selectedIdx) {
+            const q = readingQuestions.find(item => item.id === qId);
+            const fbBox = document.getElementById(`fb-${qId}`);
+            
+            // Highlight clue in passage
+            document.querySelectorAll('[id^="clue-"]').forEach(el => el.classList.remove('bg-yellow-100', 'ring-2', 'ring-yellow-300'));
+            const clueEl = document.getElementById(q.clueId);
+            if (clueEl) {
+                clueEl.classList.add('bg-yellow-100', 'ring-2', 'ring-yellow-300');
+            }
+
+            // Reset buttons style for this question
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`btn-${qId}-${idx}`);
+                btn.classList.remove('bg-emerald-50', 'border-emerald-500', 'bg-rose-50', 'border-rose-500');
+            });
+
+            const chosenBtn = document.getElementById(`btn-${qId}-${selectedIdx}`);
+            fbBox.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900');
+
+            if (selectedIdx === q.correctIndex) {
+                chosenBtn.classList.add('bg-emerald-50', 'border-emerald-500');
+                fbBox.classList.add('bg-emerald-100', 'text-emerald-900');
+                fbBox.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> ${q.explanation}`;
+                if (!answeredQuestions.has(qId)) {
+                    answeredQuestions.add(qId);
+                    addScore(15);
+                    showToast("Jawaban Benar! +15 Poin", "success");
+                }
+            } else {
+                chosenBtn.classList.add('bg-rose-50', 'border-rose-500');
+                fbBox.classList.add('bg-rose-100', 'text-rose-900');
+                fbBox.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> Kurang tepat. Perhatikan bagian teks yang ditandai kuning di sebelah kiri, lalu coba lagi!`;
+            }
+        }
+
+        // --- Grammar Exercises: Imperative Sentences ---
+        const grammarQuestions = [
+            {
+                id: "g1",
+                prompt: "Langkah membuat teh: '______ the hot water into the teapot carefully.'",
+                choices: ["Pouring", "Pour", "To pour"],
+                correct: 1,
+                note: "Gunakan Verb 1 (Pour) di awal kalimat perintah, bukan Verb-ing atau To-infinitive."
+            },
+            {
+                id: "g2",
+                prompt: "Larangan saat menggunakan blender: '______ the lid before turning on the blender.'",
+                choices: ["Don't forget to close", "Not closing", "Didn't close"],
+                correct: 0,
+                note: "Kalimat perintah negatif (larangan) menggunakan pola: Don't + Verb 1 (Don't forget)."
+            },
+            {
+                id: "g3",
+                prompt: "Instruksi mengiris bawang: '______ the garlic into small pieces.'",
+                choices: ["Chops", "Chopped", "Chop"],
+                correct: 2,
+                note: "Kata kerja dasar tanpa akhiran -s atau -ed (Chop) wajib digunakan dalam Imperative Sentence."
+            }
+        ];
+
+        function renderGrammarQuiz() {
+            const container = document.getElementById('grammar-exercises');
+            container.innerHTML = grammarQuestions.map((g, idx) => `
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <p class="font-medium text-slate-800 text-sm sm:text-base mb-3">${idx + 1}. ${g.prompt}</p>
+                    <div class="flex flex-wrap gap-2">
+                        ${g.choices.map((choice, cIdx) => `
+                            <button onclick="checkGrammar('${g.id}', ${cIdx})" id="gbtn-${g.id}-${cIdx}"
+                                class="px-4 py-2 rounded-lg text-sm font-semibold border border-slate-300 bg-white hover:bg-amber-50 hover:border-amber-400 transition">
+                                ${choice}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <p id="gfb-${g.id}" class="hidden mt-2.5 text-xs font-medium"></p>
+                </div>
+            `).join('');
+        }
+
+        function checkGrammar(gId, cIdx) {
+            const item = grammarQuestions.find(x => x.id === gId);
+            const fb = document.getElementById(`gfb-${gId}`);
+            item.choices.forEach((_, i) => {
+                document.getElementById(`gbtn-${gId}-${i}`).classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600', 'bg-rose-600', 'border-rose-600');
+            });
+
+            const btn = document.getElementById(`gbtn-${gId}-${cIdx}`);
+            fb.classList.remove('hidden', 'text-emerald-700', 'text-rose-700');
+
+            if (cIdx === item.correct) {
+                btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+                fb.classList.add('text-emerald-700');
+                fb.innerHTML = `<i class="fa-solid fa-check"></i> Benar! ${item.note}`;
+                if (!answeredQuestions.has(gId)) {
+                    answeredQuestions.add(gId);
+                    addScore(10);
+                    showToast("Tepat! +10 Poin", "success");
+                }
+            } else {
+                btn.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
+                fb.classList.add('text-rose-700');
+                fb.innerHTML = `<i class="fa-solid fa-xmark"></i> Belum tepat. Ingat: kalimat perintah selalu memakai Verb 1 dasar!`;
+            }
+        }
+
+        // --- Writing Studio Functions ---
+        function insertVerb(verbText) {
+            const stepsArea = document.getElementById('procSteps');
+            const currentVal = stepsArea.value;
+            if (currentVal.length > 0 && !currentVal.endsWith('\n')) {
+                stepsArea.value = currentVal + '\n' + verbText;
+            } else {
+                stepsArea.value = currentVal + verbText;
+            }
+            stepsArea.focus();
+        }
+
+        function fillSampleTemplate() {
+            document.getElementById('studentName').value = "Budi Santoso - X-3";
+            document.getElementById('procGoal').value = "How to Make Fresh Iced Lemon Tea";
+            document.getElementById('procMaterials').value = "1 tea bag\n1 fresh lemon\n2 tablespoons of sugar\n200 ml hot water\nIce cubes";
+            document.getElementById('procSteps').value = "Boil 200 ml of water until hot.\nPut the tea bag into a glass and pour the hot water.\nAdd two tablespoons of sugar and stir well.\nSqueeze half of the fresh lemon into the tea.\nAdd ice cubes and serve it cold.";
+            analyzeAndPreview();
+            showToast("Contoh teks berhasil dimuat!", "info");
+        }
+
+        function analyzeAndPreview() {
+            const name = document.getElementById('studentName').value.trim() || "Siswa Kelas X";
+            const goal = document.getElementById('procGoal').value.trim();
+            const materialsRaw = document.getElementById('procMaterials').value.trim();
+            const stepsRaw = document.getElementById('procSteps').value.trim();
+
+            if (!goal || !stepsRaw) {
+                showToast("Mohon isi minimal Judul (Goal) dan Langkah-langkah (Steps)!", "warning");
+                return;
+            }
+
+            // Update Preview Card
+            document.getElementById('prevStudent').textContent = `Penulis: ${name}`;
+            document.getElementById('prevGoal').textContent = goal;
+
+            const matList = document.getElementById('prevMaterials');
+            if (materialsRaw) {
+                const mats = materialsRaw.split('\n').filter(line => line.trim() !== '');
+                matList.innerHTML = mats.map(m => `<li>${escapeHTML(m)}</li>`).join('');
+            } else {
+                matList.innerHTML = `<li class="italic text-slate-400">Tidak ada daftar bahan</li>`;
+            }
+
+            // Common action verbs list for basic validation feedback
+            const commonVerbs = [
+                'prepare', 'boil', 'pour', 'mix', 'add', 'stir', 'serve', 'cut', 'slice', 'chop',
+                'put', 'place', 'turn', 'press', 'open', 'close', 'wash', 'clean', 'peel', 'fry',
+                'bake', 'heat', 'cool', 'blend', 'squeeze', 'crack', 'beat', 'spread', 'fold',
+                'click', 'select', 'download', 'install', 'type', 'enter', 'save', 'connect',
+                'adjust', 'position', 'apply', 'blink', 'avoid', 'check', 'wait', 'remove', 'take', 'dont', "don't", 'do'
+            ];
+
+            const steps = stepsRaw.split('\n').filter(line => line.trim() !== '');
+            let imperativeCount = 0;
+
+            const stepsList = document.getElementById('prevSteps');
+            stepsList.innerHTML = steps.map(step => {
+                // Clean numbering if student typed "1. Boil..."
+                const cleaned = step.replace(/^\d+[\.\)]\s*/, '').trim();
+                const firstWord = cleaned.split(/\s+/)[0].toLowerCase().replace(/[^a-z']/g, '');
+                const isImperative = commonVerbs.includes(firstWord);
+                if (isImperative) imperativeCount++;
+
+                return `<li>
+                    <span>${escapeHTML(cleaned)}</span>
+                    ${isImperative 
+                        ? `<span class="ml-1.5 inline-block text-[10px] font-bold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded">Verb: ${escapeHTML(firstWord)}</span>` 
+                        : `<span class="ml-1.5 inline-block text-[10px] font-semibold bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded">Cek kata awal</span>`
+                    }
+                </li>`;
+            }).join('');
+
+            const badge = document.getElementById('imperativeBadge');
+            badge.classList.remove('hidden');
+
+            const feedbackEl = document.getElementById('writingFeedback');
+            if (imperativeCount === steps.length) {
+                feedbackEl.className = "mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900";
+                feedbackEl.innerHTML = `<strong><i class="fa-solid fa-award text-emerald-600 mr-1"></i> Luar Biasa!</strong> Semua (${steps.length}) langkahmu sudah diawali dengan kalimat perintah (<em>Action Verb</em>) yang tepat!`;
+                if (!answeredQuestions.has('writing_done')) {
+                    answeredQuestions.add('writing_done');
+                    addScore(25);
+                    showToast("Karya Teks Prosedur selesai! +25 Poin", "success");
+                }
+            } else {
+                feedbackEl.className = "mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900";
+                feedbackEl.innerHTML = `<strong><i class="fa-solid fa-circle-info text-amber-600 mr-1"></i> Hampir Sempurna!</strong> ${imperativeCount} dari ${steps.length} langkah sudah terdeteksi memakai kata kerja perintah di awal. Pastikan langkah lainnya tidak diawali subjek seperti <em>"You..."</em> atau <em>"I..."</em>.`;
+            }
+        }
+
+        function copyProcedureText() {
+            const name = document.getElementById('studentName').value.trim() || "Siswa Kelas X";
+            const goal = document.getElementById('procGoal').value.trim();
+            const materials = document.getElementById('procMaterials').value.trim();
+            const steps = document.getElementById('procSteps').value.trim();
+
+            if (!goal || !steps) {
+                showToast("Isi teks prosedur terlebih dahulu sebelum menyalin!", "warning");
+                return;
+            }
+
+            const formattedText = `PROCEDURE TEXT ASSIGNMENT\nName: ${name}\n\nGOAL:\n${goal}\n\nMATERIALS:\n${materials}\n\nSTEPS:\n${steps}`;
+
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = formattedText;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            try {
+                document.execCommand('copy');
+                showToast("Teks berhasil disalin ke clipboard! Siap dikirim ke guru.", "success");
+            } catch (err) {
+                showToast("Gagal menyalin teks secara otomatis.", "warning");
+            }
+            document.body.removeChild(tempTextarea);
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        // Initialize quizzes on load
+        window.onload = function() {
+            renderReadingQuiz();
+            renderGrammarQuiz();
+        };
+    </script>
+</body>
+</html>
